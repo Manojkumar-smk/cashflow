@@ -1,0 +1,6 @@
+{
+  "requires": {
+    "ZSD_CASHFLOW_READ": { "[development]": { "credentials": { "username": "s23a65", "password": "hana@1234" } } },
+    "ZSD_CASHFLOW_ACT":  { "[development]": { "credentials": { "username": "s23a65", "password": "hana@1234" } } }
+  }
+}

@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="com.sap.gateway.srvd_a2x.zsd_cashflow_read.v0001" Alias="SAP__self">
+            <Annotation Term="SAP__core.SchemaVersion" String="1.0.0"/>
+            <EntityType Name="VendorsType">
+                <Key>
+                    <PropertyRef Name="vendor_id"/>
+                </Key>
+                <Property Name="vendor_id" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="vendor_name" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="payment_terms" Type="Edm.String" Nullable="false" MaxLength="4"/>
+            </EntityType>
+            <EntityType Name="GLAccountsType">
+                <Key>
+                    <PropertyRef Name="gl_account"/>
+                </Key>
+                <Property Name="gl_account" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="gl_account_desc" Type="Edm.String" Nullable="false" MaxLength="60"/>
+                <Property Name="account_category" Type="Edm.String" Nullable="false" MaxLength="20"/>
+            </EntityType>
+            <EntityType Name="BankBalancesType">
+                <Key>
+                    <PropertyRef Name="bank_account_id"/>
+                    <PropertyRef Name="value_date"/>
+                </Key>
+                <Property Name="bank_account_id" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="value_date" Type="Edm.Date" Nullable="false"/>
+                <Property Name="bank_name" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="account_type" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="gl_clearing_account" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="available_balance" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="variable"/>
+                <Property Name="ledger_balance" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="variable"/>
+                <Property Name="overdraft_limit" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="variable"/>
+                <Property Name="minimum_balance_required" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="variable"/>
+                <Property Name="currency" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="is_primary_account" Type="Edm.String" Nullable="false" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="CollectionsTrendType">
+                <Key>
+                    <PropertyRef Name="customer_id"/>
+                    <PropertyRef Name="period_month"/>
+                </Key>
+                <Property Name="customer_id" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="period_month" Type="Edm.String" Nullable="false" MaxLength="6"/>
+                <Property Name="invoices_issued" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="total_invoiced_amount" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2"/>
+                <Property Name="total_collected_amount" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2"/>
+                <Property Name="on_time_payment_count" Type="Edm.Int16" Nullable="false"/>
+                <Property Name="late_payment_count" Type="Edm.Int16" Nullable="false"/>
+                <Property Name="dispute_count" Type="Edm.Int16" Nullable="false"/>
+                <Property Name="avg_days_to_pay" Type="Edm.Int16" Nullable="false"/>
+                <Property Name="payment_trend_flag" Type="Edm.String" Nullable="false" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="PartyRiskType">
+                <Key>
+                    <PropertyRef Name="party_type"/>
+                    <PropertyRef Name="party_id"/>
+                </Key>
+                <Property Name="party_type" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="party_id" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="credit_risk_flag" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="vendor_criticality" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="late_payment_penalty_pct" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2"/>
+                <Property Name="avg_hist_delay_days" Type="Edm.Int16" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="OpenItemsType">
+                <Key>
+                    <PropertyRef Name="company_code"/>
+                    <PropertyRef Name="fiscal_year"/>
+                    <PropertyRef Name="document_no"/>
+                    <PropertyRef Name="line_item"/>
+                </Key>
+                <Property Name="company_code" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="fiscal_year" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="document_no" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="line_item" Type="Edm.String" Nullable="false" MaxLength="6"/>
+                <Property Name="account_type" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="gl_account_no" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="gl_account_desc" Type="Edm.String" Nullable="false" MaxLength="60"/>
+                <Property Name="customer_id" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="vendor_id" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="sap_doc_type" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="invoice_date" Type="Edm.Date"/>
+                <Property Name="due_date" Type="Edm.Date"/>
+                <Property Name="amount_local_ccy" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="variable"/>
+                <Property Name="currency" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="reference_doc_type" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="reference_doc_no" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="plant" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="business_area" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="profit_center" Type="Edm.String" Nullable="false" MaxLength="15"/>
+                <Property Name="line_item_desc" Type="Edm.String" Nullable="false" MaxLength="100"/>
+                <Property Name="status" Type="Edm.String" Nullable="false" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="CustomersType">
+                <Key>
+                    <PropertyRef Name="customer_id"/>
+                </Key>
+                <Property Name="customer_id" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="customer_name" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="payment_terms" Type="Edm.String" Nullable="false" MaxLength="4"/>
+            </EntityType>
+            <EntityContainer Name="Container">
+                <EntitySet Name="BankBalances" EntityType="com.sap.gateway.srvd_a2x.zsd_cashflow_read.v0001.BankBalancesType"/>
+                <EntitySet Name="CollectionsTrend" EntityType="com.sap.gateway.srvd_a2x.zsd_cashflow_read.v0001.CollectionsTrendType"/>
+                <EntitySet Name="Customers" EntityType="com.sap.gateway.srvd_a2x.zsd_cashflow_read.v0001.CustomersType"/>
+                <EntitySet Name="GLAccounts" EntityType="com.sap.gateway.srvd_a2x.zsd_cashflow_read.v0001.GLAccountsType"/>
+                <EntitySet Name="OpenItems" EntityType="com.sap.gateway.srvd_a2x.zsd_cashflow_read.v0001.OpenItemsType"/>
+                <EntitySet Name="PartyRisk" EntityType="com.sap.gateway.srvd_a2x.zsd_cashflow_read.v0001.PartyRiskType"/>
+                <EntitySet Name="Vendors" EntityType="com.sap.gateway.srvd_a2x.zsd_cashflow_read.v0001.VendorsType"/>
+            </EntityContainer>
+            <Annotations Target="SAP__self.VendorsType">
+                <Annotation Term="SAP__common.Label" String="Vendor Lookup"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/Vendors">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.GLAccountsType">
+                <Annotation Term="SAP__common.Label" String="GL Account Lookup"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/GLAccounts">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.BankBalancesType/available_balance">
+                <Annotation Term="SAP__measures.ISOCurrency" Path="currency"/>
+            </Annotations>
+            <Annotations Target="SAP__self.BankBalancesType/ledger_balance">
+                <Annotation Term="SAP__measures.ISOCurrency" Path="currency"/>
+            </Annotations>
+            <Annotations Target="SAP__self.BankBalancesType/overdraft_limit">
+                <Annotation Term="SAP__measures.ISOCurrency" Path="currency"/>
+            </Annotations>
+            <Annotations Target="SAP__self.BankBalancesType/minimum_balance_required">
+                <Annotation Term="SAP__measures.ISOCurrency" Path="currency"/>
+            </Annotations>
+            <Annotations Target="SAP__self.BankBalancesType/currency">
+                <Annotation Term="SAP__common.IsCurrency"/>
+            </Annotations>
+            <Annotations Target="SAP__self.BankBalancesType">
+                <Annotation Term="SAP__common.Label" String="Bank Balance Snapshots"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/BankBalances">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="available_balance"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="ledger_balance"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="overdraft_limit"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="minimum_balance_required"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container">
+                <Annotation Term="SAP__CodeList.CurrencyCodes">
+                    <Record>
+                        <PropertyValue Property="Url" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="Currencies"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup" EnumMember="SAP__aggregation.RollupType/None"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+                <Annotation Term="SAP__capabilities.FilterFunctions">
+                    <Collection>
+                        <String>eq</String>
+                        <String>ne</String>
+                        <String>gt</String>
+                        <String>ge</String>
+                        <String>lt</String>
+                        <String>le</String>
+                        <String>and</String>
+                        <String>or</String>
+                        <String>contains</String>
+                        <String>startswith</String>
+                        <String>endswith</String>
+                        <String>any</String>
+                        <String>all</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SupportedFormats">
+                    <Collection>
+                        <String>application/json</String>
+                        <String>application/pdf</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
+                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
+                        <PropertyValue Property="Border" Bool="true"/>
+                        <PropertyValue Property="CoverPage" Bool="true"/>
+                        <PropertyValue Property="FitToPage" Bool="true"/>
+                        <PropertyValue Property="FontName" Bool="true"/>
+                        <PropertyValue Property="FontSize" Bool="true"/>
+                        <PropertyValue Property="Margin" Bool="true"/>
+                        <PropertyValue Property="Padding" Bool="true"/>
+                        <PropertyValue Property="Signature" Bool="true"/>
+                        <PropertyValue Property="HeaderFooter" Bool="true"/>
+                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
+                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
+                <Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
+            </Annotations>
+            <Annotations Target="SAP__self.CollectionsTrendType/period_month">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+            </Annotations>
+            <Annotations Target="SAP__self.CollectionsTrendType">
+                <Annotation Term="SAP__common.Label" String="Collections History Trend"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/CollectionsTrend">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.PartyRiskType">
+                <Annotation Term="SAP__common.Label" String="Party Risk Flags (AI-derived)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/PartyRisk">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.OpenItemsType/fiscal_year">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+            </Annotations>
+            <Annotations Target="SAP__self.OpenItemsType/line_item">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+            </Annotations>
+            <Annotations Target="SAP__self.OpenItemsType/amount_local_ccy">
+                <Annotation Term="SAP__measures.ISOCurrency" Path="currency"/>
+            </Annotations>
+            <Annotations Target="SAP__self.OpenItemsType/currency">
+                <Annotation Term="SAP__common.IsCurrency"/>
+            </Annotations>
+            <Annotations Target="SAP__self.OpenItemsType">
+                <Annotation Term="SAP__common.Label" String="Open AR/AP Items for Cash Forecasting"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/OpenItems">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="amount_local_ccy"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.CustomersType">
+                <Annotation Term="SAP__common.Label" String="Customer Lookup"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/Customers">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

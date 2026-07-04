@@ -1,0 +1,28 @@
+specVersion: "3.0"
+metadata:
+  name: abc.cashflow
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: true
+        backend:
+          - path: /sap
+            destination: S4HANA
+            client: "100"
+          # In SAP Business Application Studio, swap the two lines above for the
+          # BTP destination instead of the raw URL:
+          # - path: /sap
+          #   destination: S4HANA
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp

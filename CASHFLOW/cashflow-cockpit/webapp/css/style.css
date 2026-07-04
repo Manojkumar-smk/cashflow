@@ -1,0 +1,13 @@
+.sapUiBody {
+	background-color: var(--sapBackgroundColor);
+}
+
+/* Give KPI tiles a touch more breathing room */
+.sapMGT {
+	margin: 0;
+}
+
+/* Panels holding charts */
+.sapMPanel {
+	border-radius: 0.5rem;
+}

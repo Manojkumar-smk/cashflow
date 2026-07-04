@@ -1,0 +1,79 @@
+<mvc:View
+	controllerName="abc.cashflow.controller.OpenItems"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	core:require="{ Formatter: 'abc/cashflow/model/formatter' }"
+	height="100%">
+
+	<Page id="itemsPage" title="{i18n>itemsTitle}" showNavButton="true" navButtonPress=".onNavBack" class="sapUiContentPadding">
+		<headerContent>
+			<Button text="{i18n>navActionLog}" icon="sap-icon://history" type="Transparent" press=".onActionLog"/>
+		</headerContent>
+		<content>
+			<Table
+				id="itemsTable"
+				mode="SingleSelectMaster"
+				selectionChange=".onSelectionChange"
+				growing="true"
+				growingThreshold="50"
+				items="{ path: '/OpenItems', parameters: { '$orderby': 'due_date' } }">
+
+				<headerToolbar>
+					<OverflowToolbar>
+						<Title text="{i18n>itemsTitle}"/>
+						<ToolbarSpacer/>
+						<SegmentedButton selectionChange=".onFilterType" selectedKey="ALL">
+							<items>
+								<SegmentedButtonItem key="ALL" text="{i18n>filtAll}"/>
+								<SegmentedButtonItem key="D" text="{i18n>filtAR}"/>
+								<SegmentedButtonItem key="K" text="{i18n>filtAP}"/>
+							</items>
+						</SegmentedButton>
+						<SearchField width="14rem" search=".onSearch" placeholder="{i18n>searchPh}"/>
+					</OverflowToolbar>
+				</headerToolbar>
+
+				<infoToolbar>
+					<OverflowToolbar visible="{ui>/hasSelection}">
+						<Text text="{ui>/selectedText}"/>
+						<ToolbarSpacer/>
+						<!-- AR (customer) actions -->
+						<Button text="{i18n>actFlag}" icon="sap-icon://flag" type="Attention" visible="{ui>/isAR}" press=".onFlagCollectionsRisk"/>
+						<Button text="{i18n>actPostCust}" icon="sap-icon://cash" type="Transparent" visible="{ui>/isAR}" press=".onPostCustomerPayment"/>
+						<!-- AP (vendor) actions -->
+						<Button text="{i18n>actDelay}" icon="sap-icon://appointment" type="Attention" visible="{ui>/isAP}" press=".onDelayVendorPayment"/>
+						<Button text="{i18n>actBlock}" icon="sap-icon://locked" type="Reject" visible="{ui>/isAP}" press=".onBlockPayment"/>
+						<Button text="{i18n>actUnblock}" icon="sap-icon://unlocked" type="Transparent" visible="{ui>/isAP}" press=".onUnblockPayment"/>
+						<Button text="{i18n>actPostVend}" icon="sap-icon://money-bills" type="Emphasized" visible="{ui>/isAP}" press=".onPostVendorPayment"/>
+					</OverflowToolbar>
+				</infoToolbar>
+
+				<columns>
+					<Column><Text text="{i18n>colDocument}"/></Column>
+					<Column hAlign="Center"><Text text="{i18n>colType}"/></Column>
+					<Column><Text text="{i18n>colParty}"/></Column>
+					<Column><Text text="{i18n>colGL}"/></Column>
+					<Column><Text text="{i18n>colDue}"/></Column>
+					<Column hAlign="End"><Text text="{i18n>colAmount}"/></Column>
+					<Column hAlign="Center"><Text text="{i18n>colStatus}"/></Column>
+				</columns>
+
+				<items>
+					<ColumnListItem>
+						<cells>
+							<ObjectIdentifier title="{document_no} / {line_item}" text="{sap_doc_type}"/>
+							<ObjectStatus text="{ path: 'account_type', formatter: 'Formatter.acctTypeText' }"
+								state="{= ${account_type} === 'D' ? 'Success' : 'Warning' }"/>
+							<Text text="{= ${account_type} === 'D' ? ${customer_id} : ${vendor_id} }"/>
+							<Text text="{gl_account_no} {gl_account_desc}"/>
+							<Text text="{ path: 'due_date', formatter: 'Formatter.niceDate' }"/>
+							<ObjectNumber number="{ path: 'amount_local_ccy', formatter: 'Formatter.inr' }" emphasized="true"/>
+							<ObjectStatus text="{status}" state="{ path: 'status', formatter: 'Formatter.statusState' }" inverted="true"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+		</content>
+	</Page>
+</mvc:View>

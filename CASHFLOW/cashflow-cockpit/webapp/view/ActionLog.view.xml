@@ -1,0 +1,46 @@
+<mvc:View
+	controllerName="abc.cashflow.controller.ActionLog"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	core:require="{ Formatter: 'abc/cashflow/model/formatter' }"
+	height="100%">
+
+	<Page id="logPage" title="{i18n>logTitle}" showNavButton="true" navButtonPress=".onNavBack" class="sapUiContentPadding">
+		<headerContent>
+			<Button icon="sap-icon://refresh" tooltip="{i18n>refresh}" type="Transparent" press=".onRefresh"/>
+		</headerContent>
+		<content>
+			<Table
+				id="logTable"
+				growing="true"
+				growingThreshold="50"
+				items="{ path: 'act>/ActionLog', parameters: { '$orderby': 'executed_at desc' } }">
+				<columns>
+					<Column><Text text="{i18n>colAction}"/></Column>
+					<Column><Text text="{i18n>colParty}"/></Column>
+					<Column><Text text="{i18n>colDocument}"/></Column>
+					<Column><Text text="{i18n>colStatusChange}"/></Column>
+					<Column hAlign="End"><Text text="{i18n>colAmount}"/></Column>
+					<Column><Text text="{i18n>colReason}"/></Column>
+					<Column><Text text="{i18n>colSource}"/></Column>
+					<Column><Text text="{i18n>colBy}"/></Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+							<ObjectStatus text="{act>action_type}" state="Information" inverted="true"/>
+							<Text text="{act>party_type}: {act>party_id}"/>
+							<Text text="{act>document_no} / {act>line_item}"/>
+							<Text text="{act>old_status} \u2192 {act>new_status}"/>
+							<ObjectNumber number="{ path: 'act>amount', formatter: 'Formatter.inr' }"/>
+							<Text text="{act>reason}"/>
+							<ObjectStatus text="{act>source}" state="{= ${act>source} === 'AI' ? 'Success' : 'None' }"/>
+							<Text text="{act>executed_by}"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+		</content>
+	</Page>
+</mvc:View>

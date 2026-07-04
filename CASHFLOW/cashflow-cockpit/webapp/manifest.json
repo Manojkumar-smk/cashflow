@@ -1,0 +1,95 @@
+{
+	"_version": "1.65.0",
+	"sap.app": {
+		"id": "abc.cashflow",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"applicationVersion": { "version": "1.0.0" },
+		"dataSources": {
+			"cashflowRead": {
+				"uri": "/sap/opu/odata4/sap/zsb_cashflow_read/srvd_a2x/sap/zsd_cashflow_read/0001/",
+				"type": "OData",
+				"settings": { "odataVersion": "4.0" }
+			},
+			"cashflowAct": {
+				"uri": "/sap/opu/odata4/sap/zsb_cashflow_act/srvd_a2x/sap/zsd_cashflow_act/0001/",
+				"type": "OData",
+				"settings": { "odataVersion": "4.0" }
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+	},
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "abc.cashflow.view.App",
+			"type": "XML",
+			"id": "rootView",
+			"async": true
+		},
+		"dependencies": {
+			"minUI5Version": "1.120.0",
+			"libs": {
+				"sap.m": {},
+				"sap.ui.core": {},
+				"sap.ui.layout": {},
+				"sap.f": {},
+				"sap.viz": {}
+			}
+		},
+		"contentDensities": { "compact": true, "cozy": true },
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": { "bundleName": "abc.cashflow.i18n.i18n" }
+			},
+			"": {
+				"dataSource": "cashflowRead",
+				"settings": {
+					"synchronizationMode": "None",
+					"operationMode": "Server",
+					"autoExpandSelect": true,
+					"earlyRequests": true,
+					"groupId": "$direct"
+				}
+			},
+			"act": {
+				"dataSource": "cashflowAct",
+				"settings": {
+					"synchronizationMode": "None",
+					"operationMode": "Server",
+					"autoExpandSelect": true,
+					"groupId": "$direct"
+				}
+			}
+		},
+		"resources": {
+			"css": [{ "uri": "css/style.css" }]
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"viewType": "XML",
+				"viewPath": "abc.cashflow.view",
+				"controlId": "app",
+				"controlAggregation": "pages",
+				"transition": "slide",
+				"async": true
+			},
+			"routes": [
+				{ "name": "dashboard", "pattern": "", "target": "dashboard" },
+				{ "name": "openItems", "pattern": "openItems", "target": "openItems" },
+				{ "name": "actionLog", "pattern": "actionLog", "target": "actionLog" }
+			],
+			"targets": {
+				"dashboard": { "viewName": "Dashboard", "viewId": "dashboard", "viewLevel": 1 },
+				"openItems": { "viewName": "OpenItems", "viewId": "openItems", "viewLevel": 1 },
+				"actionLog": { "viewName": "ActionLog", "viewId": "actionLog", "viewLevel": 1 }
+			}
+		}
+	}
+}

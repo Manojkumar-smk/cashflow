@@ -1,0 +1,120 @@
+<mvc:View
+	controllerName="abc.cashflow.controller.Dashboard"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:l="sap.ui.layout"
+	xmlns:viz="sap.viz.ui5.controls"
+	xmlns:vizData="sap.viz.ui5.data"
+	xmlns:vizFeeds="sap.viz.ui5.controls.common.feeds"
+	height="100%">
+
+	<Page id="dashPage" title="{i18n>dashTitle}" showNavButton="false" busyIndicatorDelay="0" class="sapUiContentPadding">
+		<headerContent>
+			<Button text="{i18n>navOpenItems}" icon="sap-icon://list" type="Transparent" press=".onOpenItems"/>
+			<Button text="{i18n>navActionLog}" icon="sap-icon://history" type="Transparent" press=".onActionLog"/>
+			<Button icon="sap-icon://refresh" tooltip="{i18n>refresh}" type="Transparent" press=".onRefresh"/>
+		</headerContent>
+
+		<content>
+			<!-- KPI ROW -->
+			<f:GridContainer xmlns:f="sap.f" snapToRow="true" class="sapUiSmallMarginBottom">
+				<f:layout>
+					<f:GridContainerSettings rowSize="5rem" columnSize="12rem" gap="0.75rem"/>
+				</f:layout>
+
+				<GenericTile header="{i18n>kpiOpening}" subheader="{i18n>kpiPrimaryAcct}" press=".onOpenItems">
+					<TileContent unit="INR">
+						<NumericContent value="{ path: 'viz>/kpi/opening', formatter: '.formatter.lakh' }" valueColor="Good" icon="sap-icon://money-bills"/>
+					</TileContent>
+				</GenericTile>
+
+				<GenericTile header="{i18n>kpiAR}" subheader="{i18n>kpiInflows}" press=".onOpenItems">
+					<TileContent unit="INR">
+						<NumericContent value="{ path: 'viz>/kpi/totalAR', formatter: '.formatter.lakh' }" valueColor="Good" indicator="Up" icon="sap-icon://sales-order"/>
+					</TileContent>
+				</GenericTile>
+
+				<GenericTile header="{i18n>kpiAP}" subheader="{i18n>kpiOutflows}" press=".onOpenItems">
+					<TileContent unit="INR">
+						<NumericContent value="{ path: 'viz>/kpi/totalAP', formatter: '.formatter.lakh' }" valueColor="Critical" indicator="Down" icon="sap-icon://supplier"/>
+					</TileContent>
+				</GenericTile>
+
+				<GenericTile header="{i18n>kpiShortfall}" subheader="{viz>/kpi/shortfallDateText}" frameType="OneByOne">
+					<TileContent unit="INR">
+						<NumericContent value="{ path: 'viz>/kpi/shortfallAmount', formatter: '.formatter.lakh' }" valueColor="{= ${viz>/kpi/shortfallAmount} > 0 ? 'Error' : 'Good' }" icon="sap-icon://alert"/>
+					</TileContent>
+				</GenericTile>
+			</f:GridContainer>
+
+			<!-- CASH POSITION CURVE -->
+			<Panel headerText="{i18n>chartPositionTitle}" class="sapUiResponsiveMargin" width="auto" backgroundDesign="Solid">
+				<viz:VizFrame id="idPositionChart" vizType="line" height="340px" width="100%" uiConfig="{applicationSet:'fiori'}">
+					<viz:dataset>
+						<vizData:FlattenedDataset data="{viz>/projection}">
+							<vizData:dimensions>
+								<vizData:DimensionDefinition name="{i18n>dimDate}" value="{viz>posDate}"/>
+							</vizData:dimensions>
+							<vizData:measures>
+								<vizData:MeasureDefinition name="{i18n>measRunning}" value="{viz>runningBalance}"/>
+								<vizData:MeasureDefinition name="{i18n>measMinimum}" value="{viz>minimum}"/>
+							</vizData:measures>
+						</vizData:FlattenedDataset>
+					</viz:dataset>
+					<viz:feeds>
+						<vizFeeds:FeedItem uid="valueAxis" type="Measure" values="{i18n>measRunning}"/>
+						<vizFeeds:FeedItem uid="valueAxis" type="Measure" values="{i18n>measMinimum}"/>
+						<vizFeeds:FeedItem uid="categoryAxis" type="Dimension" values="{i18n>dimDate}"/>
+					</viz:feeds>
+				</viz:VizFrame>
+			</Panel>
+
+			<l:Grid defaultSpan="XL6 L6 M12 S12" hSpacing="1" vSpacing="1">
+				<!-- BANK BALANCES -->
+				<Panel headerText="{i18n>chartBankTitle}" width="auto" backgroundDesign="Solid">
+					<viz:VizFrame id="idBankChart" vizType="column" height="300px" width="100%" uiConfig="{applicationSet:'fiori'}">
+						<viz:dataset>
+							<vizData:FlattenedDataset data="{viz>/banks}">
+								<vizData:dimensions>
+									<vizData:DimensionDefinition name="{i18n>dimAccount}" value="{viz>label}"/>
+								</vizData:dimensions>
+								<vizData:measures>
+									<vizData:MeasureDefinition name="{i18n>measAvailable}" value="{viz>balance}"/>
+									<vizData:MeasureDefinition name="{i18n>measMinReq}" value="{viz>min}"/>
+								</vizData:measures>
+							</vizData:FlattenedDataset>
+						</viz:dataset>
+						<viz:feeds>
+							<vizFeeds:FeedItem uid="valueAxis" type="Measure" values="{i18n>measAvailable}"/>
+							<vizFeeds:FeedItem uid="valueAxis" type="Measure" values="{i18n>measMinReq}"/>
+							<vizFeeds:FeedItem uid="categoryAxis" type="Dimension" values="{i18n>dimAccount}"/>
+						</viz:feeds>
+					</viz:VizFrame>
+				</Panel>
+
+				<!-- COLLECTIONS TREND -->
+				<Panel headerText="{i18n>chartTrendTitle}" width="auto" backgroundDesign="Solid">
+					<viz:VizFrame id="idTrendChart" vizType="line" height="300px" width="100%" uiConfig="{applicationSet:'fiori'}">
+						<viz:dataset>
+							<vizData:FlattenedDataset data="{viz>/trend}">
+								<vizData:dimensions>
+									<vizData:DimensionDefinition name="{i18n>dimMonth}" value="{viz>period}"/>
+									<vizData:DimensionDefinition name="{i18n>dimCustomer}" value="{viz>customer}"/>
+								</vizData:dimensions>
+								<vizData:measures>
+									<vizData:MeasureDefinition name="{i18n>measDaysToPay}" value="{viz>avgDays}"/>
+								</vizData:measures>
+							</vizData:FlattenedDataset>
+						</viz:dataset>
+						<viz:feeds>
+							<vizFeeds:FeedItem uid="valueAxis" type="Measure" values="{i18n>measDaysToPay}"/>
+							<vizFeeds:FeedItem uid="categoryAxis" type="Dimension" values="{i18n>dimMonth}"/>
+							<vizFeeds:FeedItem uid="color" type="Dimension" values="{i18n>dimCustomer}"/>
+						</viz:feeds>
+					</viz:VizFrame>
+				</Panel>
+			</l:Grid>
+		</content>
+	</Page>
+</mvc:View>

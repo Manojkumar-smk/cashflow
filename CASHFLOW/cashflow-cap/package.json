@@ -1,0 +1,55 @@
+{
+  "name": "cashflow-cap",
+  "version": "1.0.0",
+  "description": "CAP wrapper over S/4HANA ZSD_CASHFLOW_READ + ZSD_CASHFLOW_ACT. Unifies reads and adds a deterministic cash-position endpoint (manual precursor to Skill 1). AI/OpenAI slots in later.",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4.7.0",
+    "@sap-cloud-sdk/http-client": "^4.7.0",
+    "@sap-cloud-sdk/resilience": "^4.7.0",
+    "@sap/cds": "^8",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^1",
+    "@sap/cds-dk": "^8"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch"
+  },
+  "cds": {
+    "requires": {
+      "ZSD_CASHFLOW_READ": {
+        "kind": "odata-v4",
+        "model": "srv/external/ZSD_CASHFLOW_READ",
+        "credentials": {
+          "url": "http://49.207.9.62:8003",
+          "path": "/sap/opu/odata4/sap/zsb_cashflow_read/srvd_a2x/sap/zsd_cashflow_read/0001",
+          "username": "s23a65",
+          "password": "xxxxx",
+          "queries": {
+            "sap-client": "100"
+          }
+        }
+    },
+    "ZSD_CASHFLOW_ACT": {
+      "kind": "odata-v4",
+      "model": "srv/external/ZSD_CASHFLOW_ACT",
+      "[development]": {
+        "credentials": {
+          "url": "http://49.207.9.62:8003",
+          "path": "/sap/opu/odata4/sap/zsb_cashflow_read/srvd_a2x/sap/zsd_cashflow_read/0001",
+          "username": "s23a65",
+          "password": "xxxxx",
+          "queries": {
+            "sap-client": "100"
+          }
+        }
+      }
+    }
+  }
+}
+}

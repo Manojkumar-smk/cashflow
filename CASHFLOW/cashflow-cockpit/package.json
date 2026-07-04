@@ -1,0 +1,16 @@
+{
+  "name": "cashflow-cockpit",
+  "version": "1.0.0",
+  "description": "Freestyle SAPUI5 cockpit over ZSD_CASHFLOW_READ + ZSD_CASHFLOW_ACT (manual phase)",
+  "private": true,
+  "scripts": {
+    "start": "ui5 serve --open index.html",
+    "build": "ui5 build --clean-dest",
+    "lint": "ui5lint"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^3",
+    "@sap/ux-ui5-tooling": "^1",
+    "@ui5/linter": "^1"
+  }
+}
